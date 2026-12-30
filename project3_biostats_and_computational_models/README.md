@@ -21,6 +21,8 @@ This module includes:
 - Kaplan–Meier curves for High vs Low risk groups  
 - Log-rank test and number-at-risk table
 
+<img src="./project3a_statistical_analysis_replication/km_GSE14520_replicated.png" alt="Kaplan-Meier curves for GSE14520" width="500">
+
 ---
 # 2. Weibull Parametric Survival Model
 
@@ -33,7 +35,9 @@ This module includes:
   - Without initial guesses (bounded)  
   - Without bounds and no initial guesses  
 - Survival and residual plots for each noise level  
-- Summary table of fitted parameters and \(R^2\)
+- Summary table of fitted parameters and R²
+
+<img src="./project3b_curve_fitting/survival_curves/sigma=0.15%20curve.png" alt="Weibull fits at noise sigma 0.15" width="500">
 
 ---
 # 3. Stem Cell Dynamics (ODE S–P–D Model)
@@ -50,6 +54,8 @@ Two biological scenarios are included:
 2. **Dysregulation** — excessive proliferation and reduced differentiation  
 
 The script generates full time-course plots and an early-time zoom.
+
+<img src="./project3c_dynamic_model/figures/SPD-hom.png" alt="Near-homeostatic scenario" width="500">
 
 ---
 ## License

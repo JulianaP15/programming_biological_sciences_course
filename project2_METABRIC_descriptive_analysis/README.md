@@ -3,7 +3,7 @@
 ## Description
 
 This project performs **exploratory analysis** on the METABRIC breast cancer dataset to relate **molecular subtype classifications** (PAM50 and 3-gene classifier) with **patient age, survival, and therapies.**
-It generates a compact set of **publication-ready figures** (PDF + PNG) for quick inspection and reporting.
+It generates a compact set of **summary figures** (PDF + PNG) for quick inspection and reporting.
 
 ---
 
@@ -53,7 +53,7 @@ The script expects a METABRIC-like CSV named: `METABRIC_RNA_Mutation.csv`
 ```bash
 python METABRIC_descriptive_analysis.py
 ```
-3. Outputs (saved to `figures/`):
+2. Outputs (saved to `figures/`):
 - `01_age_distribution.[pdf|png]`
 - `02_violin_survival.[pdf|png]`
 - `03_bar_therapy.[pdf|png]`
@@ -99,6 +99,10 @@ Filenames are prefixed with a numeric order for easy reference in reports:
 - `03_bar_therapy`
 - `04_heatmap_therapies`
 - `05_scatter_mutations`
+
+Example (`03_bar_therapy.png`):
+
+<img src="./figures/03_bar_therapy.png" alt="Percentage of patients receiving each therapy by molecular subtype" width="800">
 
 ---
 
