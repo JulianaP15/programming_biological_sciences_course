@@ -1,5 +1,5 @@
 """
-Script: tex_signature_survival_GSE14520.py
+Script: km-and-logrank-replication.py
 Author: Juliana Patiño Gallego
 
 Description:
@@ -325,18 +325,18 @@ merged = merged.dropna(subset=["time", "event"])
 
 # Cox coefficients for the 13-gene TEX-related signature
 coeffs = {
-    "HSPD1": 0.32788,
-    "UBB": -0.72135,
-    "DNAJB4": 0.33201,
-    "CALM1": 0.38101,
-    "LGALS3": 0.33354,
-    "BATF": 0.23593,
-    "COMMD3": 0.49528,
-    "IL7R": -0.25727,
-    "FDPS": 0.31791,
-    "DRAP1": 0.28689,
-    "RPS27L": 0.25298,
-    "PAPOLA": 0.24165,
+    "HSPD1": 0.32789,
+    "UBB": -0.72136,
+    "DNAJB4": 0.33144,
+    "CALM1": 0.60249,
+    "LGALS3": 0.15670,
+    "BATF": 0.14659,
+    "COMMD3": 0.53973,
+    "IL7R": -0.35738,
+    "FDPS": 0.19222,
+    "DRAP1": 0.36398,
+    "RPS27L": -0.43585,
+    "PAPOLA": 0.50784,
     "GPR171": -0.57949
 }
 

@@ -11,7 +11,7 @@ It integrates expression data, probe annotation, and clinical metadata to:
 - Stratify patients into High vs Low risk groups
 - Perform survival analysis with Kaplan–Meier curves and log-rank testing
 
-The pipeline reproduces the methodology reported in the original TEX signature publication.
+It covers only the GSE14520 validation step of the original publication (Figure 4B). The signature and its coefficients were developed by the authors of that study.
 
 📄 DOI: [10.21037/tcr-24-650](https://doi.org/10.21037/tcr-24-650)
 
@@ -30,13 +30,13 @@ The pipeline reproduces the methodology reported in the original TEX signature p
   - Confidence intervals
   - Log-rank test
   - Number-at-risk table
-- Journal-style plots exported as PNG
+- Plot exported as PNG
 
 ---
 
 ## Project Files
 
-- `tex_signature_survival_GSE14520.py`  
+- `km-and-logrank-replication.py`  
   Main script for expression processing, annotation mapping, risk scoring, and KM survival analysis.
 
 - `GSE14520_GPL3921_series_matrix.txt.gz`  
@@ -90,7 +90,7 @@ pip install numpy pandas seaborn matplotlib lifelines
 Run the full pipeline with:
 
 ```bash
-python tex_signature_survival_GSE14520.py
+python km-and-logrank-replication.py
 ```
 The script will:
 
@@ -118,7 +118,14 @@ Stored in the working directory:
   - 95% confidence intervals  
   - Number-at-risk table  
   - Log-rank p-value annotation  
-  - Journal-style axes and layout  
+
+<img src="./km_GSE14520_replicated.png" alt="Kaplan-Meier curves for high- and low-risk groups in GSE14520" width="650">
+
+### Result
+
+- 221 tumor samples with survival data (111 High-risk, 110 Low-risk).
+- The High-risk group shows lower overall survival (log-rank p = 0.0023), in the same direction as the original study.
+- The p-value is not identical to the published one (p = 0.008), so this is an approximate replication. The paper does not describe how the microarray data were processed for this cohort, which may explain part of the difference.
 
 ### Data (During Execution)
 
