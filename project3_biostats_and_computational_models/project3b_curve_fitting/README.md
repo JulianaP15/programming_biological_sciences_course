@@ -28,7 +28,6 @@ The goal is to evaluate **model stability**, **sensitivity to noise**, and the *
 - **Exports a parameter summary** (`param_summary.csv`) containing:
   - True parameters
   - Estimated parameters
-  - Convergence flags
   - R² for each method
 
 ---
@@ -53,7 +52,7 @@ pip install numpy pandas scipy matplotlib seaborn
 
 ## Project Files
 
-- `weibull_survival_analysis.py`  
+- `weibull_model_curve_fitting.py`  
   Main script that performs simulation, model fitting, plotting, and summary export.
 
 - `survival_curves/`  
@@ -89,7 +88,7 @@ This model captures scenarios with **latency**, **accelerating hazard**, and **s
 Run the script directly from a terminal:
 
 ```bash
-python weibull_survival_analysis.py
+python weibull_model_curve_fitting.py
 ```
 
 The script will:
@@ -116,6 +115,10 @@ Stored inside the `survival_curves/` folder:
 - `sigma=X residuals.png`  
   Residual scatterplot comparing all fitting methods.
 
+Example (`sigma=0.15 curve.png`):
+
+<img src="./survival_curves/sigma=0.15%20curve.png" alt="Weibull fits compared with the true curve at noise sigma 0.15" width="600">
+
 ### Summary Table
 - `param_summary.csv`  
   Contains:
@@ -123,17 +126,16 @@ Stored inside the `survival_curves/` folder:
   - True λ, k, and delay  
   - Estimated parameters (all methods)  
   - R² values  
-  - Convergence flags
 
 ---
 
 ## Interpretation Highlights
 
-- The **fit with informed initial guesses** is consistently the most stable and accurate.
-- The **bounded fit without initial guesses** performs reasonably well but deteriorates under high noise.
-- The **unbounded fit** often fails to converge, produces unrealistic parameter values, or shows poor curve behavior.
-- Residual plots reveal systematic deviations and help diagnose model instability.
-- Increasing noise reduces R² and amplifies parameter uncertainty.
+These points describe the run uploaded here (`param_summary.csv`). The noise is random and no seed is fixed, so the exact values change each time the script runs.
+
+- For σ = 0.05, 0.15, and 0.25, the **three strategies reach practically the same solution** (same R² to three decimals), so initial guesses and bounds made little difference.
+- At σ = 0.50 the strategies differ: the **unbounded fit** gives an unrealistic delay (about −14 months), while both **bounded fits** stop at the lower limit set for the delay (−5 months).
+- Increasing noise reduces R² (from 0.98 to 0.21) and moves the estimates away from the true values (λ from 15.6 to 26.5 in the bounded fits; true λ = 15).
 
 ---
 

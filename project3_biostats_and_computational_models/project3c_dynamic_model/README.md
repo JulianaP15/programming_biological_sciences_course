@@ -33,12 +33,12 @@ $$
 
 Where:
 
-- \( r_s \): stem-cell self-renewal rate  
-- \( K \): stem-cell niche carrying capacity  
-- \( \alpha \): differentiation S → P  
-- \( r_p \): progenitor proliferation rate  
-- \( \beta \): differentiation P → D  
-- \( \delta_s, \delta_p, \delta_d \): death/turnover rates
+- $r_s$: stem-cell self-renewal rate  
+- $K$: stem-cell niche carrying capacity  
+- $\alpha$: differentiation S → P  
+- $r_p$: progenitor proliferation rate  
+- $\beta$: differentiation P → D  
+- $\delta_s$, $\delta_p$, $\delta_d$: death/turnover rates
 
 ---
 ## Features
@@ -72,7 +72,7 @@ pip install numpy matplotlib seaborn scipy
 ---
 ## Project Files
 
-- `stem_cell_dynamics_SPD.py` — Main simulation script  
+- `stemcell_population_dynamic_model.py` — Main simulation script  
 - `figures/` — Automatically generated folder for output plots  
 
 ---
@@ -81,7 +81,7 @@ pip install numpy matplotlib seaborn scipy
 Run the simulation with:
 
 ```bash
-python stem_cell_dynamics_SPD.py
+python stemcell_population_dynamic_model.py
 ```
 
 The script will:
@@ -104,12 +104,17 @@ The script generates the following figures:
 
 All images are saved in **300 DPI** with tight bounding boxes for clean formatting.
 
+| Near-homeostasis | Dysregulated (first 10 time units) |
+|---|---|
+| <img src="./figures/SPD-hom.png" alt="Near-homeostatic scenario" width="420"> | <img src="./figures/SPD-dys-10.png" alt="Dysregulated scenario, first 10 time units" width="420"> |
+
 ---
 ## Notes
 
 - Initial conditions reflect a typical hierarchy: **S < P < D**.  
 - Time units are arbitrary but internally consistent.  
-- Logistic growth in the stem-cell compartment prevents unbounded expansion.  
+- Logistic growth limits only the stem-cell compartment. In the dysregulated scenario, progenitors and differentiated cells grow exponentially without a limit, so the values at long times (`SPD-dys-100.png`) are not biologically realistic.  
+- Parameter values are illustrative; they were not fitted to experimental data.  
 - Dysregulated parameters mimic hyperproliferation or early tumor-like dynamics.  
 - Numerical integration is performed using `scipy.integrate.odeint`.  
 

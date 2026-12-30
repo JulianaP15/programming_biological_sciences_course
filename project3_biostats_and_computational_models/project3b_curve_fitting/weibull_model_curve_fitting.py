@@ -36,7 +36,6 @@ Outputs:
          - True parameters
          - Estimated parameters for each method
          - R² for each method
-         - Convergence status
 
 Notes / assumptions:
     * curve_fit is sensitive to starting conditions; this script
